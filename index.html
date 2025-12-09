@@ -201,7 +201,7 @@
     <!-- MÚSICA DE FUNDO -->
     <!-- Alterado para buscar na pasta 'public/natal.mp3' -->
     <audio id="bg-music" loop preload="auto">
-        <source src="public/natal.mp3" type="audio/mpeg">
+        <source src="natal.mp3" type="audio/mpeg">
         Seu navegador não suporta o elemento de áudio.
     </audio>
 
@@ -357,7 +357,7 @@
         // WhatsApp
         function openWhatsapp(e) {
             e.preventDefault(); 
-            const phone = "5521969403277";
+            const phone = "5521999798078";
             const text = "🎄 Olá! Gostaria de confirmar a presença da minha família no evento, formada pelas seguintes pessoas: 🎅";
             const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
