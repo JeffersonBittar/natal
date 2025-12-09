@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Natal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Configurações Gerais */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #8b0000, #2b0a0a);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            color: white;
+        }
+
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Efeito de Vidro (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Animação de Neve */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial;
+            text-shadow: 0 0 1px #000;
+            z-index: 50; /* Caindo sobre o card */
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animação de Entrada do Card */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Botões */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Decorações Suspensas */
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            color: #FFD700;
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+            animation: swing 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes swing {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(10deg); }
+        }
+
+        /* --- ÁRVORE E PRESENTES --- */
+        .tree-container {
+            position: relative;
+            height: 140px;
+            width: 120px;
+            margin: 0 auto 10px auto;
+        }
+
+        .tree-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+            animation: treeSway 4s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+        .tree-bottom {
+            bottom: 20px;
+            border-width: 0 50px 70px 50px;
+            border-color: transparent transparent #0f5f0f transparent;
+            z-index: 1;
+        }
+        .tree-middle {
+            bottom: 50px;
+            border-width: 0 40px 60px 40px;
+            border-color: transparent transparent #147a14 transparent;
+            z-index: 2;
+            animation-delay: 0.1s;
+        }
+        .tree-top {
+            bottom: 80px;
+            border-width: 0 30px 50px 30px;
+            border-color: transparent transparent #1a9c1a transparent;
+            z-index: 3;
+            animation-delay: 0.2s;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FFD700;
+            font-size: 1.5rem;
+            z-index: 4;
+            animation: twinkle 2s infinite alternate;
+            filter: drop-shadow(0 0 10px #FFD700);
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 25px;
+            background: #4e2c0a;
+            border-radius: 2px;
+        }
+
+        /* Presentes */
+        .present {
+            position: absolute;
+            bottom: 5px;
+            z-index: 5;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            border-radius: 2px;
+        }
+        .present::after { content: ''; position: absolute; background: rgba(255,255,255,0.5); }
+        .present-1 { left: 10px; width: 25px; height: 20px; background: #d32f2f; }
+        .present-1::after { width: 100%; height: 4px; top: 50%; transform: translateY(-50%); }
+        .present-2 { right: 15px; width: 20px; height: 25px; background: #1976d2; }
+        .present-2::after { height: 100%; width: 4px; left: 50%; transform: translateX(-50%); }
+        .present-3 { left: 45%; bottom: 2px; width: 18px; height: 18px; background: gold; }
+
+        @keyframes treeSway {
+            from { transform: translateX(-50%) rotate(-1.5deg); }
+            to { transform: translateX(-50%) rotate(1.5deg); }
+        }
+        @keyframes twinkle {
+            from { opacity: 0.7; scale: 0.9; }
+            to { opacity: 1; scale: 1.1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal de Interação Inicial -->
+    <div id="interaction-modal" class="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center backdrop-blur-sm">
+        <div class="glass-card text-center p-8 rounded-2xl shadow-lg border-2 border-red-500 relative">
+            <div class="absolute top-2 left-3 decoration text-2xl"><i class="fas fa-gift text-red-400"></i></div>
+            <div class="absolute top-2 right-3 decoration text-2xl" style="animation-delay: 0.5s;"><i class="fas fa-tree text-green-400"></i></div>
+            <h2 class="text-4xl font-bold mb-4 text-yellow-300 drop-shadow-lg">Bem-vindo!</h2>
+            <p class="mb-6 text-green-200">Clique abaixo para iniciar a experiência Natalina!</p>
+            <button id="start-button" class="bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 shadow-xl shadow-red-500/50">
+                <i class="fas fa-play mr-2"></i> Iniciar
+            </button>
+        </div>
+    </div>
+
+    <!-- MÚSICA DE FUNDO -->
+    <!-- Alterado para buscar na pasta 'public/natal.mp3' -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="public/natal.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <!-- CONTROLES DE MÚSICA -->
+    <div class="fixed top-4 right-4 z-[100] flex items-center gap-2">
+        <!-- Botão -->
+        <button onclick="toggleMusic(event)" 
+                id="music-btn"
+                class="bg-white/20 hover:bg-white/30 text-white p-3 rounded-full shadow-[0_0_15px_rgba(255,255,255,0.5)] backdrop-blur-md transition-all animate-bounce border border-white/40 group cursor-pointer"
+                title="Ligar/Desligar Música">
+            <i class="fas fa-music text-xl group-hover:scale-110 transition-transform"></i>
+        </button>
+    </div>
+
+
+    <!-- Container da Neve (Gerado via JS) -->
+    <div id="snow-container"></div>
+
+    <!-- Conteúdo Principal -->
+    <div class="relative z-10 w-full max-w-lg p-4">
+        
+        <div class="glass-card rounded-3xl p-8 text-center fade-in-up relative overflow-hidden">
+            <!-- Efeito de brilho no topo do card -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-600 via-red-500 to-green-600"></div>
+
+            <!-- Decorações Agora DENTRO do Card (Abaixo da linha) -->
+            <div class="absolute top-4 left-4 decoration text-3xl sm:text-4xl opacity-90"><i class="fas fa-holly-berry text-green-500"></i></div>
+            <div class="absolute top-4 right-4 decoration text-4xl sm:text-5xl opacity-90" style="animation-delay: 1s;"><i class="fas fa-bell text-yellow-400"></i></div>
+
+            <!-- Árvore de Natal Animada e Presentes -->
+            <div class="tree-container">
+                <i class="fas fa-star tree-star"></i>
+                <div class="tree-layer tree-top"></div>
+                <div class="tree-layer tree-middle"></div>
+                <div class="tree-layer tree-bottom"></div>
+                <div class="tree-trunk"></div>
+                
+                <div class="present present-1"></div>
+                <div class="present present-2"></div>
+                <div class="present present-3"></div>
+            </div>
+
+            <div class="mb-6 relative z-10">
+                <h1 class="text-6xl text-white mb-2 text-shadow leading-tight">Feliz Natal!</h1>
+                <p class="text-lg text-gray-100 font-light tracking-wider uppercase">Convidamos você para celebrar o Natal em nossa casa</p>
+            </div>
+
+            <div class="my-8 space-y-4 relative z-10">
+                <p class="text-gray-200 leading-relaxed">
+                    Venha compartilhar momentos de alegria, amor e paz conosco nesta noite especial. Sua presença é o nosso melhor presente!
+                </p>
+                
+                <div class="border-t border-b border-white/20 py-4 my-4">
+                    <p class="text-xl font-bold text-yellow-300">
+                        <i class="fas fa-calendar-alt mr-2"></i> 24 de Dezembro
+                    </p>
+                    <p class="text-lg mt-1">
+                        <i class="fas fa-clock mr-2"></i> A partir das 20:00h
+                    </p>
+                    
+                    <!-- DATA LIMITE RSVP -->
+                    <p class="text-sm text-yellow-100 mt-2 font-medium bg-red-900/40 inline-block px-3 py-1 rounded-full border border-red-500/30">
+                        <i class="fas fa-exclamation-circle text-xs mr-1"></i> Confirmar presença até o dia 15/12
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+                <!-- Botão WhatsApp -->
+                <a href="#" 
+                   onclick="openWhatsapp(event)"
+                   class="flex-1 btn-hover bg-green-600/30 hover:bg-green-600/50 backdrop-blur-sm border border-green-500/30 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 group transition-all">
+                    <i class="fab fa-whatsapp text-2xl group-hover:animate-bounce"></i>
+                    <span>Confirmar Presença</span>
+                </a>
+
+                <!-- Botão Localização -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Henrique+Fleiuss,+53+-+Tijuca" 
+                   target="_blank"
+                   class="flex-1 btn-hover bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all text-left sm:text-center">
+                    <i class="fas fa-map-marker-alt text-red-400 text-xl flex-shrink-0"></i>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xs opacity-75">Ver localização</span>
+                        <span class="text-sm sm:text-base">Rua Henrique Fleiuss, 53</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mt-8 text-sm text-gray-300 relative z-10">
+                <p>Esperamos por você!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SCRIPT DE MÚSICA
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const modal = document.getElementById('interaction-modal');
+        const startBtn = document.getElementById('start-button');
+
+        music.volume = 1.0;
+
+        function updateButtonVisual() {
+            if (!music.paused) {
+                // Se está tocando: mostra ícone de volume alto ou pause
+                musicBtn.innerHTML = '<i class="fas fa-volume-up text-xl"></i>'; 
+                musicBtn.classList.remove('bg-white/20', 'animate-bounce');
+                musicBtn.classList.add('bg-green-600', 'hover:bg-green-500');
+            } else {
+                // Se está parado: mostra ícone de mudo ou música
+                musicBtn.innerHTML = '<i class="fas fa-volume-mute text-xl"></i>';
+                musicBtn.classList.remove('bg-green-600', 'hover:bg-green-500');
+                musicBtn.classList.add('bg-white/20', 'animate-bounce');
+            }
+        }
+
+        function toggleMusic(e) {
+            if (e) e.stopPropagation();
+
+            if (music.paused) {
+                // Tentar tocar
+                const playPromise = music.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        updateButtonVisual();
+                    }).catch(error => {
+                        console.error("Erro no play:", error);
+                    });
+                }
+            } else {
+                // Pausar (tira o som)
+                music.pause();
+                updateButtonVisual();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnow();
+
+            startBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                music.play().then(() => {
+                    updateButtonVisual();
+                }).catch(error => {
+                    console.error("Erro ao iniciar a música:", error);
+                });
+            });
+        });
+
+
+        // WhatsApp
+        function openWhatsapp(e) {
+            e.preventDefault(); 
+            const phone = "5521969403277";
+            const text = "🎄 Olá! Gostaria de confirmar a presença da minha família no evento, formada pelas seguintes pessoas: 🎅";
+            const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // Neve
+        function createSnow() {
+            const snowContainer = document.getElementById('snow-container');
+            snowContainer.innerHTML = '';
+            const snowflakeCount = 60;
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.innerHTML = '❄';
+                snowflake.classList.add('snowflake');
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                const size = Math.random() * 1.5 + 0.5 + 'em';
+                snowflake.style.fontSize = size;
+                const duration = Math.random() * 5 + 5 + 's';
+                snowflake.style.animationDuration = duration;
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.5;
+                snowContainer.appendChild(snowflake);
+            }
+        }
+    </script>
+</body>
+</html>
